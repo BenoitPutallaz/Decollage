@@ -56,3 +56,8 @@ Dans le dépôt, remplacer `index.html` par celui de cette archive et conserver 
 
 ## V3.3 : couleurs indicatives du vent
 Une requête Open-Meteo multi-sites récupère les prévisions horaires à 10 m, direction et rafales pour les 11 décollages. Les couleurs sont recalculées au changement de J/J+1/J+2 et d'heure. Seuils provisoires NON VALIDÉS : vert si écart directionnel <=35°, vent 3-12 km/h et rafales <=20 km/h; jaune si écart <=65°, vent <=18 km/h et rafales <=28 km/h; rouge sinon. Les orientations ambiguës (notamment E-SO), données manquantes ou erreur API donnent gris. La direction est la provenance météorologique du vent. Le code couleur n'est pas un avis de sécurité ni une évaluation de volabilité : brises, cisaillement, foehn, topographie, restrictions et données de terrain ne sont pas intégrés. Les seuils devront être revus site par site avant usage opérationnel.
+
+## V3.4 : correctif de la carte et des altitudes
+- Le fond Leaflet/OpenStreetMap qui ne s'affichait pas correctement est retiré au profit d'une carte de repérage schématique, stable et sans tuiles externes. Les 11 repères utilisent les coordonnées FSVL et ouvrent la fiche. Pour un vrai fond topographique, cliquer ensuite sur le lien OpenStreetMap de la fiche. Ce n'est pas une carte de navigation.
+- Repères colorés selon le calcul de vent indicatif de la V3.3.
+- Les altitudes géopotentielles affichées en mètres sont approximativement au-dessus du niveau moyen de la mer (m ASL), alors que le niveau 10 m est au-dessus du sol (m AGL).
