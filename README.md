@@ -33,3 +33,16 @@ Créer un dépôt, déposer `index.html` et `README.md`, activer Pages sur la br
 
 ## Nouvelle interface
 Version design sombre premium, responsive, liste et carte schématique interactive. Les marqueurs sont projetés schématiquement à partir des coordonnées des fiches, et non sur un fond cartographique exact. Les filtres de trajet et les couleurs météo ne sont pas actifs.
+
+## V3 : connexion Open-Meteo
+Le navigateur appelle l'API Open-Meteo à la sélection d'un décollage, avec ses coordonnées FSVL. Les onglets J/J+1/J+2 et les heures 08 h à 20 h affichent les prévisions horaires : vent, direction, rafales, pluie, nuages, température et vents à 850/700/600 hPa. Le code ne nécessite pas de clé API pour cet essai, sous réserve des conditions d'utilisation en vigueur. Le résultat nécessite Internet et un accès API autorisé depuis le navigateur (CORS). Aucun classement de sécurité n'est calculé. Ne pas confondre les niveaux de pression et les altitudes en mètres.
+
+### Mise à jour GitHub Pages
+Dans le dépôt, remplacer `index.html` par celui de cette archive et conserver `decollages_fsvl.json` et `README.md`. GitHub Pages republiera le site après le commit.
+
+## V3.1 : design enrichi
+- Carte interactive OpenStreetMap via Leaflet (connexion Internet nécessaire, tuiles sujettes à la politique d'utilisation OpenStreetMap). Si la bibliothèque externe est indisponible, la carte schématique reste visible. Les coordonnées FSVL doivent être vérifiées.
+- Graphique des vitesses du vent 10 m / 850 / 700 / 600 hPa avec échelle 0-100 km/h; les niveaux de pression ne sont pas des altitudes fixes.
+- Interface mobile, cartes et lisibilité améliorées. Frise thermique et emplacement photo préparés, sans inventer de données ou d'images.
+- Pour déployer sur le même GitHub Pages, remplacer `index.html` et `README.md` dans le dépôt existant.
+- Visuel conceptuel envisagé mais non généré : aucune image synthétique incluse.
