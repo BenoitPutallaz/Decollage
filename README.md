@@ -46,3 +46,13 @@ Dans le dépôt, remplacer `index.html` par celui de cette archive et conserver 
 - Interface mobile, cartes et lisibilité améliorées. Frise thermique et emplacement photo préparés, sans inventer de données ou d'images.
 - Pour déployer sur le même GitHub Pages, remplacer `index.html` et `README.md` dans le dépôt existant.
 - Visuel conceptuel envisagé mais non généré : aucune image synthétique incluse.
+
+## V3.2 corrections suite au test utilisateur
+- Carte limitée à environ 260-320 px de haut, liste plus large sur ordinateur.
+- Marqueurs Leaflet rendus avec `circleMarker` pour éviter les icônes manquantes. Les fonds cartographiques nécessitent Internet.
+- Hauteurs géopotentielles 850, 700, 600 hPa demandées à Open-Meteo et affichées en mètres lorsqu'elles sont disponibles. Si l'API rejette ces variables, la requête retombe sur les données initiales et affiche « altitude N/D ».
+- La hauteur du niveau 10 m est relative au sol, pas une altitude au-dessus de la mer.
+- La météo reste un modèle, pas une garantie de conditions volables.
+
+## V3.3 : couleurs indicatives du vent
+Une requête Open-Meteo multi-sites récupère les prévisions horaires à 10 m, direction et rafales pour les 11 décollages. Les couleurs sont recalculées au changement de J/J+1/J+2 et d'heure. Seuils provisoires NON VALIDÉS : vert si écart directionnel <=35°, vent 3-12 km/h et rafales <=20 km/h; jaune si écart <=65°, vent <=18 km/h et rafales <=28 km/h; rouge sinon. Les orientations ambiguës (notamment E-SO), données manquantes ou erreur API donnent gris. La direction est la provenance météorologique du vent. Le code couleur n'est pas un avis de sécurité ni une évaluation de volabilité : brises, cisaillement, foehn, topographie, restrictions et données de terrain ne sont pas intégrés. Les seuils devront être revus site par site avant usage opérationnel.
