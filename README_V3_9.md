@@ -1,1 +1,0 @@
-V3.9: remplace la comparaison des ecarts verticaux par les vitesses et directions par niveau; Chanso gris car orientation E-SO ambigue; deux indicateurs distincts de surveillance du gradient Zurich-Lugano +/-4 hPa, non diagnostiques. Remplacer uniquement index.html dans le depot existant.
